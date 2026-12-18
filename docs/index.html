@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PORT: A Controlled Evaluation Benchmark towards a Persona-conditioned Offer Response under Transitions Recommendation System</title>
-<meta name="description" content="PORT is a controlled benchmark for persona-conditioned temporal recommendation: dated Shopee product snapshots, semi-synthetic clicks, and a reference architecture.">
+<meta name="description" content="We introduce PORT, a benchmark for persona-conditioned temporal recommendation that combines dated Shopee product snapshots, semi-synthetic click interactions, and a reference architecture that integrates persona, static product attributes, and dynamic product state.">
 <meta property="og:title" content="PORT: A Controlled Evaluation Benchmark towards a Persona-conditioned Offer Response under Transitions Recommendation System">
-<meta property="og:description" content="3,086 Shopee products, 10,410 dated snapshots, 116,400 simulated interactions, and a diagnostic evaluation protocol.">
+<meta property="og:description" content="A benchmark for persona-conditioned temporal recommendation: 3,086 Shopee products, 10,410 snapshots across 33 crawl dates, and 116,400 simulated interactions.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,13 +57,14 @@ section{padding:var(--gap) 0;text-align:center}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn.pri{background:var(--accent);color:var(--on-accent)}
 .btn.pri:hover{background:var(--accent-hover)}
+button.btn{border:0}
+dialog{margin:auto;padding:36px 40px;border:0;border-radius:14px;background:var(--ground);color:var(--ink);text-align:center;max-width:min(440px,90vw)}
+dialog::backdrop{background:#1e222bb3}
+dialog h3{margin-bottom:24px}
 
 /* hero */
 .hero{padding:24px 0 0}
-.hero .lead{font-size:clamp(18px,2vw,24px);line-height:1.5;color:var(--muted);max-width:54ch;margin:20px auto 0}
-.authors{margin-top:20px;font-weight:700;font-size:16px}
-.authors sup,.affil sup{font-size:.62em;color:var(--muted)}
-.affil{margin:8px auto 0;max-width:60ch;font-size:15px;color:var(--muted)}
+.hero .lead{font-size:clamp(18px,2vw,24px);line-height:1.5;color:var(--muted);max-width:68ch;margin:20px auto 0}
 .stage{position:relative;isolation:isolate;width:min(1040px,100%);aspect-ratio:2.1;margin:0 auto}
 .prod{position:absolute;display:block;translate:-50% -50%;visibility:hidden}
 .stage.go .prod{visibility:visible;animation:launch 3.2s cubic-bezier(.2,.75,.3,1) both}
@@ -189,11 +190,9 @@ footer p{margin:32px auto 0;max-width:60ch;font-size:16px;color:var(--muted)}
     <header class="hero">
       <div class="wrap" style="text-align:center">
         <h1>PORT: A Controlled Evaluation Benchmark towards a Persona-conditioned Offer Response under Transitions Recommendation System</h1>
-        <p class="lead">PORT is a controlled benchmark for recommending offers as products change price, discount and sales over time.</p>
-        <p class="authors">Nam Le Hoai<sup>1,2</sup>, Hieu Tran Kim<sup>1,2†</sup>, Minh Tran Quang<sup>1,2†</sup>, Phuoc Nguyen T. H.<sup>1,2*†</sup></p>
-        <p class="affil"><sup>1</sup>University of Information Technology, Ho Chi Minh City, Vietnam · <sup>2</sup>Vietnam National University Ho Chi Minh City, Vietnam · *Corresponding author · †These authors contributed equally</p>
+        <p class="lead">We introduce PORT, a benchmark for persona-conditioned temporal recommendation that combines dated Shopee product snapshots, semi-synthetic click interactions, and a reference architecture that integrates persona, static product attributes, and dynamic product state.</p>
         <div class="btns">
-          <a class="btn pri" href="static/paper.pdf">Read the paper</a>
+          <button class="btn pri" id="paper" type="button">Read the paper</button>
           <a class="btn" href="https://github.com/Hoainam4406/PORT">Code</a>
           <a class="btn" href="https://huggingface.co/datasets/Nam2452110/PORT">Datasets</a>
         </div>
@@ -202,7 +201,7 @@ footer p{margin:32px auto 0;max-width:60ch;font-size:16px;color:var(--muted)}
           <div class="prod p-head"><div class="prod-in" data-d="22"><img src="static/img/hero-headphones.webp" alt="" width="560" height="700"></div></div>
           <div class="prod p-milk"><div class="prod-in" data-d="18"><img src="static/img/milk.webp" alt="" width="181" height="445"></div></div>
           <div class="prod p-mouse"><div class="prod-in" data-d="30"><img src="static/img/hero-mouse.webp" alt="" width="440" height="440"></div></div>
-          <span class="chip c1">Price</span><span class="chip c2">Discount</span><span class="chip c3">Units sold</span><span class="chip c4">Rating</span><span class="chip c5">Reviews</span>
+          <span class="chip c1">Price</span><span class="chip c2">Discount rate</span><span class="chip c3">Units sold</span><span class="chip c4">Rating</span><span class="chip c5">Review count</span>
         </div>
       </div>
     </header>
@@ -213,75 +212,75 @@ footer p{margin:32px auto 0;max-width:60ch;font-size:16px;color:var(--muted)}
   <div class="wrap">
     <div class="stats rise">
       <div><b data-n="3086">3,086</b><span>Shopee products</span></div>
-      <div><b data-n="10410">10,410</b><span>dated snapshots across 33 crawl dates</span></div>
+      <div><b data-n="10410">10,410</b><span>snapshots across 33 crawl dates</span></div>
       <div><b data-n="116400">116,400</b><span>simulated interactions</span></div>
-      <div><b>0.8781</b><span>mean test AUC on unseen products</span></div>
+      <div><b>0.8781</b><span>mean AUC on held-out products</span></div>
     </div>
   </div>
 </section>
 
 <section id="question" class="reveal">
   <div class="wrap">
-    <h2>Same offer, different shopper</h2>
-    <p class="statement">A price drop may appeal to a <b>deal hunter</b>. Rising sales may matter more to a <b>trend-sensitive</b> shopper. PORT ranks clicks on products the model has never seen.</p>
-    <div class="eq" role="math" aria-label="Relevance equals f of persona, static attributes and product state at time t">r<sub>uit</sub> = f( p<sub>u</sub>, x<sub>i</sub>, S<sub>i</sub>(t) )</div>
+    <h2>Introduction</h2>
+    <p class="statement">An e-commerce offer's relevance depends on the shopper and the product's state at the time of recommendation. A price drop may appeal to a <b>deal hunter</b>, while rising sales may matter more to a <b>trend-sensitive</b> shopper.</p>
+    <div class="eq" role="math" aria-label="r sub u i t equals f of p sub u, x sub i and S sub i of t">r<sub>uit</sub> = f( p<sub>u</sub>, x<sub>i</sub>, S<sub>i</sub>(t) )</div>
+    <p class="small">where <i>p<sub>u</sub></i> is user <i>u</i>'s persona, <i>x<sub>i</sub></i> denotes static product attributes, and <i>S<sub>i</sub></i>(<i>t</i>) is the product state available at decision time <i>t</i>.</p>
     <div class="trio rise">
-      <div><h3>PORT-Data</h3><p>3,086 Shopee products in four groups (men's T-shirts, wireless mice, wireless headphones, milk) with price, discount, sales, rating and review history.</p></div>
-      <div><h3>PORT-Inter</h3><p>116,400 semi-synthetic clicks pairing fixed personas with the product state before each decision date.</p></div>
-      <div><h3>PORT</h3><p>A reference architecture that fuses persona, static and dynamic branches, with ablations and timing tests.</p></div>
+      <div><h3>PORT-Data</h3><p>A dataset of 3,086 Shopee products and 10,410 snapshots across 33 crawl dates, linking static product attributes with dated observations of prices, discounts, sales, and reviews.</p></div>
+      <div><h3>PORT-Inter</h3><p>A testbed of 116,400 simulated interactions that pairs fixed shopping personas with product states available at the time of each decision. Persona-matching rules and a small language model determine the probabilities used to sample click labels.</p></div>
+      <div><h3>PORT</h3><p>A reference architecture and evaluation protocol for combining persona, static attributes, and dynamic product state. Branch ablations, feature-timing interventions, and comparisons of alternative predictors and representations assess which choices improve ranking under the specified response mechanism.</p></div>
     </div>
   </div>
 </section>
 
 <section class="field reveal">
   <div class="wrap">
-    <h2>Three branches, one 304-dimensional vector</h2>
-    <p class="statement">Persona (64), product and price (112) and dynamic context (64) are encoded separately, then joined with their element-wise product into one click logit.</p>
-    <figure class="fig big"><img src="static/img/fig-architecture.webp" alt="Architecture of PORT: persona, product-and-price and dynamic-context branches produce 64-, 112- and 64-dimensional vectors; these are concatenated with the persona-dynamic element-wise product into a 304-dimensional vector and an MLP outputs one click logit." width="2400" height="1214" loading="lazy"><figcaption>Fig. 3 from the paper: architecture of PORT.</figcaption></figure>
+    <h2>PORT architecture</h2>
+    <figure class="fig big"><img src="static/img/fig-architecture.webp" alt="Architecture of PORT: persona, product-and-price and dynamic-context branches produce 64-, 112- and 64-dimensional vectors; these are concatenated with the persona-dynamic element-wise product into a 304-dimensional vector and an MLP outputs one click logit." width="2400" height="1214" loading="lazy"><figcaption><b>Fig. 3</b> Architecture of PORT. The persona, product, and dynamic branches produce 64-, 112-, and 64-dimensional representations. PORT concatenates these representations with the elementwise persona–dynamic product to form a 304-dimensional vector and maps it to one click logit per interaction. Here, <i>B</i> denotes the batch size.</figcaption></figure>
   </div>
 </section>
 
 <section class="reveal">
   <div class="wrap">
-    <h2>A rule sets the band, a small model ranks inside it</h2>
-    <p class="statement">For each user and date, a rule compares the persona with the product state, then a small model scores the click inside the chosen band.</p>
-    <figure class="fig"><img src="static/img/fig-generation.webp" alt="Pipeline of synthetic click generation in PORT-Inter: synthetic user and product history feed an interaction prompt, a persona-match rule picks the probability band, and a Qwen2.5 score sets the click probability before the label is sampled." width="1500" height="592" loading="lazy"><figcaption>Fig. 2 from the paper: how each click label is generated.</figcaption></figure>
+    <h2>Interaction generation</h2>
+    <p class="statement">A heuristic rule matches the user persona against dynamic product signals to select either a high-probability interval or a low-probability interval; the SLM then ranks items strictly within the selected interval, and the final binary click label is drawn from a Bernoulli distribution.</p>
+    <figure class="fig"><img src="static/img/fig-generation.webp" alt="Synthetic click generation for PORT-Inter: synthetic user and product history feed an interaction prompt, a persona-match rule selects a click-probability band, and the Qwen score determines the probability within that band before the click label is sampled." width="1500" height="592" loading="lazy"><figcaption><b>Fig. 2</b> Synthetic click generation for PORT-Inter. For each keyword and date, we sample users with fixed personas and pair each user with one product from the available pool. The prompt uses product snapshots recorded before the interaction date, with a fallback listing when no earlier snapshot exists. A deterministic persona–item rule selects a click-probability band, and the Qwen score determines the probability within that band. The final click label is sampled from a Bernoulli distribution with this probability.</figcaption></figure>
     <div class="bands rise">
-      <div class="b-hi"><b>0.60 to 0.85</b><span>when the persona matches the product state</span></div>
-      <div class="b-lo"><b>0.01 to 0.03</b><span>when it does not</span></div>
+      <div class="b-hi"><b>[0.60, 0.85]</b><span>m<sub>uit</sub> = 1</span></div>
+      <div class="b-lo"><b>[0.01, 0.03]</b><span>m<sub>uit</sub> = 0</span></div>
     </div>
     <div class="personas"><span>Deal Hunter</span><span>Viral Trend Chaser</span><span>Quality Seeker</span><span>Frugal Pragmatist</span><span>Casual Browser</span></div>
-    <p class="small">Five personas, 2,000 users each. Overall click rate 0.054 (6,317 clicks); persona-match rate 6.494%.</p>
+    <p class="small">There are five personas, each comprising exactly 2,000 users. The overall click-through rate is ≈ 0.054 (6,317 clicks). The persona-match rate across rows is 6.494%.</p>
   </div>
 </section>
 
 <section id="results" class="field reveal">
   <div class="wrap">
-    <h2>Remove a branch, lose ranking power</h2>
-    <p class="statement">AUC gain of full PORT over each variant on held-out products. Dynamic state matters more than persona.</p>
+    <h2>Experimental Protocol and Findings</h2>
+    <p class="statement">Removing either input branch reduced AUC, indicating that persona and product state provide complementary predictive information for products unseen during training. PORT also outperformed the reported placebo.</p>
     <div class="chart" data-max="0.30">
-      <div class="row"><span class="lab">Static features only</span><div class="track"><div class="fill" data-v="0.2801"></div></div><span class="v">+0.2801</span></div>
-      <div class="row"><span class="lab">Without dynamic state</span><div class="track"><div class="fill" data-v="0.1911"></div></div><span class="v">+0.1911</span></div>
-      <div class="row"><span class="lab">Placebo</span><div class="track"><div class="fill gray" data-v="0.1809"></div></div><span class="v">+0.1809</span></div>
-      <div class="row"><span class="lab">Without persona</span><div class="track"><div class="fill" data-v="0.0969"></div></div><span class="v">+0.0969</span></div>
+      <div class="row"><span class="lab">PORT[static-only]</span><div class="track"><div class="fill" data-v="0.2801"></div></div><span class="v">+0.2801</span></div>
+      <div class="row"><span class="lab">PORT[zero-dynamic]</span><div class="track"><div class="fill" data-v="0.1911"></div></div><span class="v">+0.1911</span></div>
+      <div class="row"><span class="lab">PORT-placebo</span><div class="track"><div class="fill gray" data-v="0.1809"></div></div><span class="v">+0.1809</span></div>
+      <div class="row"><span class="lab">PORT[zero-persona]</span><div class="track"><div class="fill" data-v="0.0969"></div></div><span class="v">+0.0969</span></div>
     </div>
-    <p class="small">Mean AUC over seeds 42, 123 and 777. PORT scores 0.8781 ± 0.0033.</p>
+    <p class="small">AUC gains of PORT over three input ablations and the placebo on held-out products. Standard deviation is computed over three runs with random seeds 42, 123, and 777; PORT reaches a mean AUC of 0.8781 ± 0.0033.</p>
     <div class="facts rise">
-      <div><b>−0.2080</b><span>AUC when product state is frozen at its first record. Date shifts are diagnostics, not deployable policies.</span></div>
-      <div><b>0.9097</b><span>PORT with LightGBM, the best of twelve models tested.</span></div>
-      <div><b>0.8734</b><span>twelve summary statistics, above all five history encoders (0.8476 to 0.8563).</span></div>
+      <div><b>0.6681</b><span>Using features from each product's earliest available record reduced AUC from 0.8781 to 0.6681.</span></div>
+      <div><b>0.9097</b><span>PORT[LightGBM] achieved the highest AUC among the compared configurations.</span></div>
+      <div><b>0.8476–0.8563</b><span>The five history encoders achieved AUCs of 0.8476–0.8563, below PORT, which uses 12 summary statistics computed from information available before the decision.</span></div>
     </div>
   </div>
 </section>
 
 <section class="reveal">
   <div class="wrap">
-    <h2>What PORT does and does not show</h2>
+    <h2>Conclusion</h2>
     <div class="caveats rise">
-      <div><h3>The labels are simulated</h3><p>They are a controlled learning target, not evidence of real shopper behaviour.</p></div>
-      <div><h3>The generator is easy to rank</h3><p>The probability bands alone order about 78.2% of clicked and non-clicked pairs correctly. Label-generator AUC is 0.9138.</p></div>
-      <div><h3>Attribution is conditional</h3><p>Results hold for the tested configurations and this generator, and are not causal for single features.</p></div>
-      <div><h3>No claim beyond the benchmark</h3><p>The paper does not claim real-world preference validity or a universally best architecture.</p></div>
+      <div><h3>Controlled learning target</h3><p>The generated labels provide a controlled learning target rather than independent evidence of persona-dependent shopping behavior.</p></div>
+      <div><h3>Generator predictability</h3><p>The separation between probability bands guarantees the correct ordering of about 78.2% of all clicked–non-clicked pairs for the label generator, whose AUC is 0.9138 on the full dataset.</p></div>
+      <div><h3>Conditional contrasts</h3><p>These contrasts are conditional on the tested configurations and generator, limiting attribution to individual features.</p></div>
+      <div><h3>Scope</h3><p>These observations do not establish real-world preference validity or universal architectural superiority.</p></div>
     </div>
   </div>
 </section>
@@ -292,7 +291,11 @@ footer p{margin:32px auto 0;max-width:60ch;font-size:16px;color:var(--muted)}
   </div>
 </footer>
 
+<dialog id="soon" aria-labelledby="soon-t"><h3 id="soon-t">The paper will be updated later.</h3><form method="dialog"><button class="btn pri">Close</button></form></dialog>
 <script>
+const soon=document.getElementById('soon');
+document.getElementById('paper').onclick=()=>soon.showModal();
+soon.onclick=e=>{if(e.target===soon)soon.close()};
 const root=document.documentElement,tg=document.getElementById('theme');
 const setTheme=d=>{root.classList.toggle('dark',d);tg.textContent=d?'Light':'Dark';localStorage.theme=d?'dark':'light'};
 setTheme(localStorage.theme==='dark');
