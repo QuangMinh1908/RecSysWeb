@@ -45,7 +45,8 @@ public class HttpModelClient implements ModelClient {
             int personaId,
             String preferredCategory,
             List<ItemView> items,
-            Map<Long, List<ModelRequest.ProductSnapshot>> historyMap
+            Map<Long, List<ModelRequest.ProductSnapshot>> historyMap,
+            String decisionDate
     ) {
         if (items == null || items.isEmpty()) {
             return Collections.emptyList();
@@ -57,7 +58,7 @@ public class HttpModelClient implements ModelClient {
             // Thay vì mở N kết nối HTTP song song làm tắc nghẽn GIL và Uvicorn
             CompletableFuture<ModelBatch[]> future = CompletableFuture.supplyAsync(() -> {
                 List<ModelRequest> batchRequests = items.stream()
-                        .map(item -> buildModelRequest(userId, personaId, preferredCategory, item, historyMap))
+                        .map(item -> buildModelRequest(userId, personaId, preferredCategory, item, historyMap, decisionDate))
                         .toList();
 
                 return restClient.post()
@@ -106,7 +107,7 @@ public class HttpModelClient implements ModelClient {
 
         } catch (Exception e) {
             log.warn("HttpModelClient call failed ({}). Falling back to heuristic model...", e.getMessage(), e);
-            return fallbackModelClient.rankItems(userId, personaId, preferredCategory, items, historyMap);
+            return fallbackModelClient.rankItems(userId, personaId, preferredCategory, items, historyMap, decisionDate);
         }
     }
 
@@ -115,7 +116,8 @@ public class HttpModelClient implements ModelClient {
             int personaId,
             String preferredCategory,
             ItemView item,
-            Map<Long, List<ModelRequest.ProductSnapshot>> historyMap
+            Map<Long, List<ModelRequest.ProductSnapshot>> historyMap,
+            String decisionDate
     ) {
         ModelRequest.UserProfile user = ModelRequest.UserProfile.builder()
                 .userId(userId)
@@ -138,6 +140,7 @@ public class HttpModelClient implements ModelClient {
                 .user(user)
                 .productStatic(staticInfo)
                 .snapshotsHistory(snaps)
+                .decisionDate(decisionDate)
                 .build();
     }
 }

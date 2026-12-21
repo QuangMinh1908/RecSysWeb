@@ -16,7 +16,7 @@ export default function Hero() {
 
         <div className="hero-bottom">
           <p>
-            Những sản phẩm được chọn bằng mô hình chuỗi thời gian M4_GRU,<br />
+            Những sản phẩm được chọn bằng mô hình chuỗi thời gian AB5_lightgbm,<br />
             nhưng dành riêng cho cá tính & phong cách của bạn.
           </p>
           <a className="primary-button" href="#discovery">

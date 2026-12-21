@@ -25,7 +25,7 @@ export default function ShopeeHeader({
         <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#4ade80' }} />
-            Mô hình M4_GRU Online
+            Mô hình AB5_lightgbm Online
           </span>
           <span>Thông Báo</span>
           <span>Hỗ Trợ</span>

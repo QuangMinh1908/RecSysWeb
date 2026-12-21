@@ -10,7 +10,7 @@ export default function Story({ totalCurated = 24 }) {
           MẶC <em>LÂU HƠN.</em>
         </h2>
         <p>
-          Chúng tôi kết hợp gu thẩm mỹ cùng thuật toán gợi ý chuỗi thời gian M4_GRU để bạn tìm
+          Chúng tôi kết hợp gu thẩm mỹ cùng thuật toán gợi ý chuỗi thời gian AB5_lightgbm để bạn tìm
           được món đồ thực sự thuộc về mình — không cuộn vô tận, không lựa chọn thừa, minh bạch về
           lịch sử biến động giá.
         </p>

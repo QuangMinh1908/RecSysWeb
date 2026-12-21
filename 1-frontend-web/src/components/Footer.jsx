@@ -13,7 +13,7 @@ export default function Footer() {
       </div>
 
       <div>
-        <p style={{ margin: 0 }}>Hệ thống phục vụ Virtual Threads Java 21 & PyTorch M4_GRU</p>
+        <p style={{ margin: 0 }}>Hệ thống phục vụ Virtual Threads Java 21 & LightGBM AB5_lightgbm</p>
       </div>
 
       <div style={{ display: 'flex', gap: '20px' }}>

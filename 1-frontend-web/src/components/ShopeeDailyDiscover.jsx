@@ -33,7 +33,7 @@ export default function ShopeeDailyDiscover({
         >
           <span>GỢI Ý HÔM NAY</span>
           <span style={{ fontSize: '11px', fontWeight: '500', opacity: 0.8 }}>
-            (AI M4_GRU • {totalItems} SP)
+            (AI AB5_lightgbm • {totalItems} SP)
           </span>
         </button>
 
@@ -180,7 +180,7 @@ export default function ShopeeDailyDiscover({
           <div style={{ background: '#fff', padding: '14px', borderRadius: '3px', border: '1px solid #ebebeb' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
               <span style={{ fontWeight: '700', fontSize: '14px', color: 'var(--shopee-orange)' }}>
-                ĐỀ XUẤT AI (M4_GRU) – {totalItems} SP
+                ĐỀ XUẤT AI (AB5_lightgbm) – {totalItems} SP
               </span>
               <span style={{ fontSize: '11px', color: '#777' }}>Trang {page} / {totalPages}</span>
             </div>

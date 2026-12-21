@@ -44,7 +44,7 @@ export default function ResultGrid({
                 <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
                   <span>Sản phẩm gợi ý qua AI Model</span>
                   <span className="text-xs font-semibold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
-                    M4_GRU Temporal RecSys
+                    AB5_lightgbm Temporal RecSys
                   </span>
                 </h3>
                 <p className="text-xs text-gray-500">

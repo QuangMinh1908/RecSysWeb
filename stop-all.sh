@@ -19,7 +19,7 @@ else
 fi
 
 # Stop model
-if pkill -f 'uvicorn.*shopee_temporal_recsys' 2>/dev/null; then
+if pkill -f 'uvicorn.*api.main' 2>/dev/null; then
     echo "  [OK] Model service stopped."
 else
     echo "  [--] Model service not running."

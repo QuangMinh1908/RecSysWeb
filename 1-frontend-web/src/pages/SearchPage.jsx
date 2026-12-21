@@ -57,14 +57,14 @@ export default function SearchPage() {
                 Shopee Temporal RecSys
               </h1>
               <p className="text-[11px] text-gray-500">
-                Multi-Stream Tensor Fusion & GRU Compressor (M4_GRU)
+                Persona-Conditioned Gradient Boosting (AB5_lightgbm)
               </p>
             </div>
           </div>
 
           <div className="hidden sm:flex items-center gap-4 text-xs text-gray-500">
             <span className="flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" /> Model M4_GRU v1.0
+              <ShieldCheck className="w-3.5 h-3.5" /> Model AB5_lightgbm v2.0
             </span>
             <span className="flex items-center gap-1 text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full font-medium">
               <Cpu className="w-3.5 h-3.5" /> Virtual Threads Serving

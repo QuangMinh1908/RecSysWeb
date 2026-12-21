@@ -26,6 +26,8 @@ dataset/
 *.dump
 *.db
 *.sqlite3
+# Ngoại lệ: schema DB tái dựng từ importer/backend (cần để triển khai)
+!service/load_dataset/schema.sql
 
 # --- 1-frontend-web (Node / React / Vite) ---
 **/node_modules/

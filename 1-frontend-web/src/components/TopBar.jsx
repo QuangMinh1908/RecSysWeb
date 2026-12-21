@@ -15,7 +15,7 @@ export default function TopBar({ likedCount = 0 }) {
 
         <div className="header-status">
           <span className="status-dot" />
-          <span>Model M4_GRU Active</span>
+          <span>Model AB5_lightgbm Active</span>
         </div>
 
         <div className="cart-pill">

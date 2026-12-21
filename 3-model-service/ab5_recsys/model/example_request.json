@@ -1,0 +1,25 @@
+{
+  "persona_id": 0,
+  "category": "ao_thun_nam",
+  "item_id": 40581304901,
+  "original_price": 257745.0,
+  "decision_date": "2026-10-15",
+  "snapshots_history": [
+    {
+      "snapshot_date": "2026-10-07",
+      "price": 309294.0,
+      "discount_rate": 0.0,
+      "sold_count": 0.0,
+      "rating_average": 0.0,
+      "review_count": 0
+    },
+    {
+      "snapshot_date": "2026-10-14",
+      "price": 257745.0,
+      "discount_rate": 0.0,
+      "sold_count": 0.0,
+      "rating_average": 0.0,
+      "review_count": 0
+    }
+  ]
+}

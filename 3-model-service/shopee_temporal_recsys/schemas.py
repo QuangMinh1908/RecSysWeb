@@ -26,13 +26,15 @@ class PredictionRequest(BaseModel):
     user: UserProfile
     product_static: ProductStaticInfo
     snapshots_history: List[ProductSnapshot] = Field(default_factory=list, description="Chuỗi lịch sử các snapshots quá khứ xếp theo thời gian tăng dần")
+    decision_date: Optional[str] = Field(None, description="Ngày ra quyết định (YYYY-MM-DD). Chỉ snapshot có snapshot_date < decision_date được dùng. Nếu bỏ trống: lấy max(snapshot_date) + 1 ngày (hoặc hôm nay nếu không có snapshot)")
 
 class PredictionResponse(BaseModel):
     item_id: int
-    p_click: float = Field(..., description="Xác suất người dùng nhấp chuột (0.0 - 1.0)")
+    p_click: float = Field(..., description="Xác suất người dùng nhấp chuột (0.0 - 1.0), đã hiệu chỉnh negative downsampling")
     decision: str = Field(..., description="'CLICK' nếu p_click >= threshold, ngược lại 'PASS'")
     threshold: float
     model_version: str
     num_snapshots_used: int
     price_volatility_tier: str
     temporal_signals: Dict[str, Any]
+    raw_p: Optional[float] = Field(None, description="Xác suất thô của model trên dữ liệu downsampled 25% (chỉ để audit)")

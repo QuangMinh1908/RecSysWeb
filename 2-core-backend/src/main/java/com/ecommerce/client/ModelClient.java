@@ -12,6 +12,7 @@ public interface ModelClient {
             int personaId,
             String preferredCategory,
             List<ItemView> items,
-            Map<Long, List<ModelRequest.ProductSnapshot>> historyMap
+            Map<Long, List<ModelRequest.ProductSnapshot>> historyMap,
+            String decisionDate
     );
 }

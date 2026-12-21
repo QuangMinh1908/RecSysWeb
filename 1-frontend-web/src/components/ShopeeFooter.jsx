@@ -8,7 +8,7 @@ export default function ShopeeFooter() {
           SHOPEE TEMPORAL RECSYS DEMO PLATFORM
         </p>
         <p style={{ margin: '0 0 14px', color: '#777' }}>
-          Mô hình kết hợp Multi-Stream Temporal Fusion & GRU Compressor (M4_GRU) • Dữ liệu PostgreSQL 18 • Virtual Threads Java 21
+          Mô hình kết hợp Persona-Conditioned Gradient Boosting (AB5_lightgbm) • Dữ liệu PostgreSQL 18 • Virtual Threads Java 21
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', fontSize: '11px', color: '#888' }}>
           <span>CHÍNH SÁCH BẢO MẬT</span>

@@ -1,0 +1,3 @@
+# Script shell phải dùng LF kể cả khi làm việc trên Windows (nếu CRLF, bash trên
+# Ubuntu sẽ báo lỗi "/bin/bash^M: bad interpreter").
+*.sh text eol=lf

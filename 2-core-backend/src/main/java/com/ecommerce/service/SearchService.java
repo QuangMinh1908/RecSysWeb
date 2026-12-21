@@ -56,12 +56,12 @@ public class SearchService {
         Map<Long, List<ModelRequest.ProductSnapshot>> history = itemQueryRepository.findSnapshotsHistory(itemIds, date);
         long dbDuration = System.currentTimeMillis() - t0;
 
-        // Bước 2: AI Model M4_GRU suy luận
+        // Bước 2: AI Model AB5_lightgbm suy luận (decisionDate = ngày tìm kiếm để cắt snapshot < date)
         int userId = request.getUserId() != null ? request.getUserId() : 1;
         int personaId = request.getPersonaId() != null ? request.getPersonaId() : 0;
         
         long t1 = System.currentTimeMillis();
-        List<ItemView> modelOutputItems = modelClient.rankItems(userId, personaId, keyword, rawItems, history);
+        List<ItemView> modelOutputItems = modelClient.rankItems(userId, personaId, keyword, rawItems, history, date);
         long modelDuration = System.currentTimeMillis() - t1;
 
         // Bước 3: Sắp xếp lại (Rerank) trên bộ nhớ RAM
@@ -96,7 +96,7 @@ public class SearchService {
         sb.append(String.format("[%s] [YÊU CẦU TÌM KIẾM] POST /search | Ngành hàng: %s | Ngày: %s | Persona: %d | User: %d%n", nowStr, keyword, date, personaId, userId));
         sb.append(String.format("[%s] ----------------------------------------------------------------------------------------------------%n", nowStr));
         sb.append(String.format("[%s] [HÀNH ĐỘNG THỰC HIỆN] (1/4) DB_FETCH_ITEMS_HISTORY   : %4d ms | Đọc %d SP và toàn bộ chuỗi snapshot giá từ PostgreSQL%n", nowStr, dbDuration, rawItems.size()));
-        sb.append(String.format("[%s] [HÀNH ĐỘNG THỰC HIỆN] (2/4) AI_MODEL_M4_GRU_INFERENCE: %4d ms | Chạy forward pass mạng PyTorch M4_GRU chấm điểm CTR p_click%n", nowStr, modelDuration));
+        sb.append(String.format("[%s] [HÀNH ĐỘNG THỰC HIỆN] (2/4) AI_MODEL_AB5_LIGHTGBM_INFERENCE: %4d ms | Chạy LightGBM AB5_lightgbm chấm điểm CTR p_click%n", nowStr, modelDuration));
         sb.append(String.format("[%s] [HÀNH ĐỘNG THỰC HIỆN] (3/4) IN_MEMORY_RERANK         : %4d ms | Sắp xếp danh sách giảm dần theo điểm P(Click) trên RAM%n", nowStr, rerankDuration));
         sb.append(String.format("[%s] [HÀNH ĐỘNG THỰC HIỆN] (4/4) SESSION_RAM_CACHE_SAVE   : %4d ms | Lưu %d SP đã xếp hạng vào RAM Cache (SessionId: %s)%n", nowStr, cacheDuration, rankedItems.size(), sessionId.substring(0, 8)));
         sb.append(String.format("[%s] ----------------------------------------------------------------------------------------------------%n", nowStr));

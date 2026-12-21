@@ -31,7 +31,7 @@ export default function ComparisonGrid({
           <p className="eyebrow">CHỌN RIÊNG CHO BẠN</p>
           <h2>THE EDIT.</h2>
           <p style={{ margin: '8px 0 0', fontSize: '13px', opacity: 0.7 }}>
-            So sánh trực quan: Đề xuất Temporal AI (M4_GRU) vs Dữ liệu gốc Database
+            So sánh trực quan: Đề xuất Temporal AI (AB5_lightgbm) vs Dữ liệu gốc Database
           </p>
         </div>
         <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
@@ -42,12 +42,12 @@ export default function ComparisonGrid({
 
       {/* Main Dual Grid Comparison */}
       <div className="comparison-wrapper">
-        {/* LEFT COLUMN: AI Recommendations (M4_GRU) */}
+        {/* LEFT COLUMN: AI Recommendations (AB5_lightgbm) */}
         <div className="panel-ai">
           <div className="panel-header">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                <span className="badge-ai">AI M4_GRU</span>
+                <span className="badge-ai">AI AB5_lightgbm</span>
                 <strong style={{ fontSize: '15px', color: 'var(--ink)' }}>
                   Gợi ý Cá nhân hóa & Bắt trend
                 </strong>

@@ -1,0 +1,10 @@
+# 3-model-service dependencies
+# Serving model chính (AB5_lightgbm)
+fastapi
+uvicorn
+pydantic
+numpy
+lightgbm>=4.3
+
+# Rollback legacy M4_GRU (chỉ cần khi chạy MODEL_BACKEND=m4_gru)
+# torch>=2.6

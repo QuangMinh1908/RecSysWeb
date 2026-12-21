@@ -17,6 +17,8 @@ public class ModelRequest {
     private ProductStaticInfo productStatic;
     @JsonProperty("snapshots_history")
     private List<ProductSnapshot> snapshotsHistory;
+    @JsonProperty("decision_date")
+    private String decisionDate;
 
     @Data
     @Builder

@@ -1,0 +1,33 @@
+{
+  "features": {
+    "orig_price_log_norm": 0.8306486588563406,
+    "curr_price_log_norm": 0.8306486588563406,
+    "price_ratio": 1.0,
+    "discount_norm": 0.0,
+    "is_flash_sale": 0.0,
+    "is_min_price": 1.0,
+    "price_volatility": 0.2,
+    "price_drift": 0.9090909090909091,
+    "sold_log_norm": 0.0,
+    "velocity_norm": 0.0,
+    "sold_growth_rate": 0.0,
+    "rating_norm": 0.0,
+    "review_log_norm": 0.0,
+    "has_reviews": 0.0,
+    "snapshot_count_norm": 0.2,
+    "persona_x_discount": 0.0,
+    "persona_x_velocity": 0.0,
+    "persona_x_rating": 0.0,
+    "persona_x_frugal": 0.0,
+    "category_text_cosine": 0.3062518714825952,
+    "persona_text_cosine": -0.12929769402384006,
+    "volatility_tier_id": 2.0
+  },
+  "prediction": {
+    "p_click": 0.022562,
+    "decision": "PASS",
+    "threshold": 0.5,
+    "model_version": "AB5_lightgbm",
+    "raw_p": 0.084526
+  }
+}
