@@ -1,10 +1,11 @@
 import axios from 'axios'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
+const IMAGE_BASE_URL = import.meta.env.VITE_IMAGE_URL ?? `${API_BASE_URL}/images`
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 30000,
+  timeout: 120000, // server free cần khoảng 1 phút để thức dậy
 })
 
 export const PERSONAS = [
@@ -66,7 +67,7 @@ export function getImageUrl(rawPath) {
   // - /home/ds300/data/image/2026-11-21/158941031_main.jpg -> 2026-11-21/158941031_main.jpg
   const match = rawPath.match(/image\/(.+)$/)
   if (match) {
-    return `${API_BASE_URL}/images/${match[1]}`
+    return `${IMAGE_BASE_URL}/${match[1]}`
   }
   return rawPath
 }
