@@ -87,6 +87,7 @@ public class HttpModelClient implements ModelClient {
                     item.setPClick(b.getPClick());
                     item.setDecision(b.getDecision());
                     item.setPriceVolatilityTier(b.getPriceVolatilityTier());
+                    item.setModelVersion(b.getModelVersion());
                 } else {
                     item.setPClick(0.0);
                     item.setDecision("PASS");

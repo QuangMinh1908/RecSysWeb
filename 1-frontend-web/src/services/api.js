@@ -16,6 +16,7 @@ export const PERSONAS = [
 ]
 
 export const KEYWORD_LABELS = {
+  ao_thun_nam: 'Áo Thun Nam',
   chuot_khong_day: 'Chuột Không Dây',
   laptop: 'Laptop & Máy Tính',
   sua: 'Sữa & Bỉm',

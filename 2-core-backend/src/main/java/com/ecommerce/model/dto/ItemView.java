@@ -27,4 +27,6 @@ public class ItemView {
     private Double pClick;
     private String decision;
     private String priceVolatilityTier;
+    /** Model that produced pClick; null when the item was ranked by the heuristic fallback. */
+    private String modelVersion;
 }

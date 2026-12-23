@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ListFilter, Sparkles } from 'lucide-react'
 import ProductCard from './ProductCard'
 
 const BASELINE_PAGE_SIZE = 8
@@ -46,6 +46,7 @@ export default function ProductFeed({
   onLike,
 }) {
   const [baselinePage, setBaselinePage] = useState(1)
+  const modelVersion = items.find((item) => item.modelVersion)?.modelVersion
   const baselineTotalPages = Math.max(1, Math.ceil(randomItems.length / BASELINE_PAGE_SIZE))
   const baselineItems = randomItems.slice((baselinePage - 1) * BASELINE_PAGE_SIZE, baselinePage * BASELINE_PAGE_SIZE)
 
@@ -57,7 +58,13 @@ export default function ProductFeed({
       </nav>
       <div className="comparison-grid-layout">
         <section className="results-panel" id="recommendations" aria-labelledby="recommendations-title">
-          <h3 className="panel-heading" id="recommendations-title">Đề xuất</h3>
+          <div className="panel-heading-row">
+            <h3 className="panel-heading" id="recommendations-title">Đề xuất</h3>
+            <span className={modelVersion ? 'ranking-source is-ai' : 'ranking-source'}>
+              {modelVersion ? <Sparkles size={13} aria-hidden="true" /> : <ListFilter size={13} aria-hidden="true" />}
+              {modelVersion ? `Xếp hạng bởi AI · ${modelVersion}` : 'Xếp hạng theo quy tắc'}
+            </span>
+          </div>
           <div className="grid-ai-items">
             {items.map((item) => (
               <ProductCard key={item.itemId} item={item} onLike={onLike} isLiked={likedItems.includes(item.itemId)} />

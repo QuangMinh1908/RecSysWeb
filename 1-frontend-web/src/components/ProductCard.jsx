@@ -42,6 +42,9 @@ export default function ProductCard({ item, isBaseline = false, onLike, isLiked 
           {item.ratingAverage != null && <span><Star size={14} aria-hidden="true" /> {Number(item.ratingAverage).toFixed(1)}</span>}
           {item.soldCount != null && <span>Đã bán {Math.round(item.soldCount).toLocaleString('vi-VN')}</span>}
         </div>
+        {!isBaseline && item.modelVersion && Number.isFinite(item.pclick) && (
+          <p className="product-interest">Khả năng bạn quan tâm: <strong>{Math.round(item.pclick * 100)}%</strong></p>
+        )}
       </div>
     </article>
   )

@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import laptop from '../assets/hero-laptop.webp'
 import headphones from '../assets/hero-headphones.webp'
 import mouse from '../assets/hero-mouse.webp'
 
 const products = [
-  { name: 'laptop', image: laptop },
   { name: 'headphones', image: headphones },
   { name: 'mouse', image: mouse },
 ]
@@ -25,7 +23,6 @@ export default function HeroProducts() {
             src={image}
             alt=""
             decoding="async"
-            fetchPriority={name === 'laptop' ? 'high' : 'auto'}
             onLoad={({ currentTarget }) => {
               currentTarget.decode().then(settleImage, settleImage)
             }}

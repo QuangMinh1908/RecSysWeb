@@ -85,28 +85,19 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
   visibility: hidden;
 }
 
-.hero-product-laptop {
-  top: 46%;
-  left: 51%;
-  width: 73%;
-  --angle: -7deg;
-  --launch-x: 0%;
-  --launch-y: 14%;
-}
-
 .hero-product-headphones {
-  top: 63%;
-  left: 75%;
-  width: 38%;
+  top: 48%;
+  left: 61%;
+  width: 52%;
   --angle: 15deg;
   --launch-x: -55%;
   --launch-y: -13%;
 }
 
 .hero-product-mouse {
-  top: 74%;
-  left: 24%;
-  width: 31%;
+  top: 68%;
+  left: 25%;
+  width: 38%;
   --angle: -12deg;
   --launch-x: 83%;
   --launch-y: -38%;
@@ -182,6 +173,12 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 .comparison-nav { display: none; }
 .results-panel { min-width: 0; }
 .panel-heading { margin: 0 0 10px; font-weight: 750; font-size: 17px; }
+.panel-heading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.panel-heading-row .panel-heading { margin: 0; }
+.ranking-source { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-weight: 600; font-size: 12px; }
+.ranking-source.is-ai { color: var(--primary); }
+.product-interest { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.product-interest strong { color: var(--primary); }
 .baseline-empty { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .grid-ai-items, .grid-db-items { display: grid; gap: clamp(8px, 1vw, 14px); align-items: stretch; }
 .grid-ai-items { grid-template-columns: repeat(auto-fill, minmax(min(100%, 172px), 1fr)); }

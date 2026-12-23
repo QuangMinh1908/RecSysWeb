@@ -39,6 +39,7 @@ public class FallbackModelClient implements ModelClient {
             item.setRank(i + 1);
             double pClick = Math.max(0.15, 0.98 - (i * 0.02));
             item.setPClick(pClick);
+            item.setModelVersion(null);
             item.setDecision(pClick >= 0.5 ? "CLICK" : "PASS");
             
             double discount = item.getDiscountRate() != null ? item.getDiscountRate() : 0.0;
