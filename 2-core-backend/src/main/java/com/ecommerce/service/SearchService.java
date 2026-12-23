@@ -7,14 +7,18 @@ import com.ecommerce.repository.ItemQueryRepository;
 import com.ecommerce.repository.MetaRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 @Slf4j
@@ -38,6 +42,12 @@ public class SearchService {
         String date = request.getDate();
         if (date == null || date.isBlank() || "latest".equalsIgnoreCase(date)) {
             date = metaRepository.findLatestDate(keyword);
+        } else {
+            try {
+                LocalDate.parse(date);
+            } catch (DateTimeParseException e) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid date, expected yyyy-MM-dd", e);
+            }
         }
         if (date == null) {
             log.warn("No data found for keyword {}", keyword);
@@ -116,7 +126,7 @@ public class SearchService {
         long tStart = System.currentTimeMillis();
         QuerySessionStore.CachedSession session = querySessionStore.getSession(sessionId);
         if (session == null || session.items() == null) {
-            throw new IllegalArgumentException("Session not found or expired. Please search again.");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Session not found or expired. Please search again.");
         }
         SearchPage result = pageAssembler.assemble(sessionId, session.items(), session.randomItems(), page, appProperties.getSearch().getPageSize());
         long pageDuration = System.currentTimeMillis() - tStart;

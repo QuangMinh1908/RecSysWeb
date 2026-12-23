@@ -11,6 +11,7 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [searchResponse, setSearchResponse] = useState(null)
+  const [lastQuery, setLastQuery] = useState(null)
   const [likedItems, setLikedItems] = useState([])
 
   const scrollToResults = () => {
@@ -25,6 +26,7 @@ export default function App() {
     setError(null)
     try {
       setSearchResponse(await searchRecommendation(query))
+      setLastQuery(query)
       scrollToResults()
     } catch (err) {
       setError({ message: err?.response?.data?.message || 'Không thể tải kết quả tìm kiếm.', retry: () => handleSearch(query) })
@@ -38,7 +40,16 @@ export default function App() {
     setLoading(true)
     setError(null)
     try {
-      setSearchResponse(await fetchNextPage(searchResponse.sessionId, page))
+      let response
+      try {
+        response = await fetchNextPage(searchResponse.sessionId, page)
+      } catch (err) {
+        if (err?.response?.status !== 404) throw err
+        // Phiên nằm trong RAM backend, mất khi hết hạn hoặc server khởi động lại: tìm lại rồi mở đúng trang
+        const { sessionId } = await searchRecommendation(lastQuery)
+        response = await fetchNextPage(sessionId, page)
+      }
+      setSearchResponse(response)
       scrollToResults()
     } catch (err) {
       setError({ message: err?.response?.data?.message || 'Không thể tải trang kết quả này.', retry: () => handlePageChange(page) })
