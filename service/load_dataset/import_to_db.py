@@ -91,7 +91,7 @@ def load_image_index(conn, dataset_dir: Path) -> Dict[Tuple[int, str], str]:
             try:
                 pid = int(pid_str)
                 # Đường dẫn tuyệt đối của ảnh
-                full_path = str(dataset_dir / img_file)
+                full_path = (dataset_dir / img_file).as_posix()
                 index_map[(pid, snap_date)] = full_path
                 rows_to_insert.append((pid, snap_date, full_path))
             except ValueError:

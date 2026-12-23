@@ -1,3 +1,6 @@
 # Script shell phải dùng LF kể cả khi làm việc trên Windows (nếu CRLF, bash trên
 # Ubuntu sẽ báo lỗi "/bin/bash^M: bad interpreter").
 *.sh text eol=lf
+# Artifact model AB5: giữ nguyên từng byte. Nếu Git đổi model.txt sang CRLF, LightGBM
+# crash với "Model format error, expect a tree here".
+3-model-service/ab5_recsys/model/** -text
